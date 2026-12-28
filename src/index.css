@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --color-ink: #f8f9fa;
+  --color-soft: #b9bac3;
+  --color-dim: #74757f;
+  --color-panel: #101011;
+  --color-raised: #1d1e20;
+  --color-line: #2b2c31;
+  --color-violet: #673de6;
+  --color-violet-hover: #7a55ee;
+  --color-lilac: #a99bff;
+  --color-mint: #3ecf8e;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; background: #000; }
+  body { background: #000; color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-lilac); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@utility wrap { width: 100%; max-width: 1172px; margin-inline: auto; padding-inline: 20px; }
+
+/* Violet light entering from both edges of the hero */
+.hero-glow {
+  background:
+    radial-gradient(38% 46% at 0% 58%, rgb(103 61 230 / .8), rgb(60 50 170 / .28) 48%, transparent 100%),
+    radial-gradient(38% 46% at 100% 58%, rgb(103 61 230 / .8), rgb(60 50 170 / .28) 48%, transparent 100%);
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+.corner-glow { background: radial-gradient(90% 130% at 100% 100%, #673de6 0%, #35259a 34%, rgb(20 20 45 / .5) 62%, transparent 80%), var(--color-panel); }
+.tile-glow { background: radial-gradient(48% 130% at 100% 80%, #673de6, #2c2470 52%, transparent 100%), var(--color-panel); }
+.globe-glow { background: radial-gradient(46% 52% at 50% 74%, rgb(82 48 190 / .5), rgb(26 24 70 / .3) 58%, transparent 100%); }
+
+/* Expanding service columns */
+.service { transition: flex-grow .45s cubic-bezier(.2, .7, .2, 1), height .45s cubic-bezier(.2, .7, .2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
